@@ -14,7 +14,7 @@ ORB-SLAM3's:
 - gyroscope-aided recovery after tracking loss (from the browser's DeviceMotion events);
 - an AR mode that keeps the map while a virtual object is placed.
 
-**Try it:** <https://itsaeox.github.io/CustomSLAM/>. Open the AR page (`ar.html`) on an Android phone in Chrome and
+**Try it:** <https://itsaeox.github.io/WebVIO/>. Open the AR page (`ar.html`) on an Android phone in Chrome and
 allow camera and motion access. WebVIO has been evaluated on a Google Pixel 9 in Chrome; other phones and browsers,
 including iPhones, are untested.
 
