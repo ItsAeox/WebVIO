@@ -24,8 +24,8 @@ const T_ITEMS = [
   ['T11', 'The app worked well in the lighting I was in.'],
   ['T12', 'Overall, the virtual object looked as if it were really standing in the room.'],
 ];
-const UEQS = [['obstructive', 'supportive'], ['complicated', 'easy'], ['inefficient', 'efficient'], ['confusing', 'clear'],
-              ['boring', 'exciting'], ['not interesting', 'interesting'], ['conventional', 'inventive'], ['usual', 'leading edge']];
+// No UEQ-S (removed 7 Dec 2026, before the first participant): its word pairs rate the interface and workflow, which
+// are the same in all three versions by design; T1–T12 ask about the tracking directly (claude/ISSUES.md S6).
 
 const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const likert = (name, q, lo = 'Strongly disagree', hi = 'Strongly agree', na = false) => `
@@ -181,9 +181,7 @@ function questionnaire(k) {
     <p class="muted">1 = strongly disagree, 7 = strongly agree.</p>
     ${T_ITEMS.slice(0, 6).map(([n, q, na]) => likert(n, q, undefined, undefined, na === 'na')).join('')}
     ${choice('T7', 'How often did the virtual object disappear, jump or slide away?', [['0', 'Never'], ['1', 'Once'], ['2-3', '2–3 times'], ['4+', '4 times or more']])}
-    ${T_ITEMS.slice(6).map(([n, q, na]) => likert(n, q, undefined, undefined, na === 'na')).join('')}
-    <h2>Your overall impression of Version ${k + 1}</h2>
-    ${UEQS.map(([lo, hi], i) => likert(`U${i + 1}`, `${lo}  –  ${hi}`, lo, hi)).join('')}`,
+    ${T_ITEMS.slice(6).map(([n, q, na]) => likert(n, q, undefined, undefined, na === 'na')).join('')}`,
   async (d) => {
     s.answers[`q${k}`] = d;
     await send(s, `q${k}`, { version: k + 1, condition: s.order[k], answers: d });
