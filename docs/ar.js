@@ -566,7 +566,8 @@ function drawFrame(bmp) {
   }
   if (holdTwc) setCameraPose(holdTwc);
   else if (twc) setCameraPose(twc);
-  if (floorMesh) floorMesh.visible = !cactus && tracking();
+  // the green floor grid: not in the blind study, where the other versions draw nothing like it (ISSUES S2)
+  if (floorMesh) floorMesh.visible = !STUDY && !cactus && tracking();
   if (cactus) cactus.visible = tracking() || !!holdTwc;  // hidden while lost (stale pose), unless held by the gyro
   renderer.render(scene, cam3);
   if (studyOv) studyOv.frame(tracking());

@@ -99,6 +99,9 @@ function consent() {
   document.getElementById('adult').onchange = upd; document.getElementById('agree').onchange = upd;
   document.getElementById('f').onsubmit = async (e) => {
     e.preventDefault();
+    const b = document.getElementById('b');
+    if (b.disabled) return;
+    b.disabled = true; b.textContent = 'Saving…';  // one tap only: the 28 Nov test sent consent 3 times (ISSUES S3)
     s.answers.consent = { adult: true, agree: true, t: new Date().toISOString() };
     await send(s, 'consent', s.answers.consent);
     preload();

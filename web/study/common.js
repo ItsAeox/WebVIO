@@ -140,8 +140,9 @@ export class Overlay {
     this.log.steps.push({ key: s.key, s: +((performance.now() - this.stepT) / 1000).toFixed(2) });
     if (this.step < STEPS.length - 1) { this.step++; this.show(); }
   }
-  // per processed frame
+  // per processed frame (not counted after the version ended: frames and fps describe the task only)
   frame(tracking) {
+    if (this.ended) return;
     const t = this.now();
     if (this.log.frames === 0) this.firstFrameT = performance.now();
     this.log.frames++;
@@ -178,23 +179,27 @@ export class Overlay {
     this.log.totalS = +this.now().toFixed(2);
     this.log.fps = this.log.totalS > 0 ? +(this.log.frames / this.log.totalS).toFixed(1) : null;
     clearInterval(this.timer); clearInterval(this.brightTimer);
+    this.ended = true;
     this.el.querySelector('#studyText').textContent = 'Done. Thank you!';
     this.el.querySelector('#studyInfo').textContent = '';
+    this.continueButton();
+  }
+  // One tap only: sending takes 1–3 s, and every further tap used to send the same row again (ISSUES S3).
+  continueButton() {
     const b = this.el.querySelector('#studyNext');
     b.textContent = 'Continue'; b.disabled = false;
-    b.onclick = () => this.onDone(this.log);
+    b.onclick = () => { b.disabled = true; b.textContent = 'Saving…'; b.onclick = null; this.onDone(this.log); };
   }
   fail(reason, text = 'This version could not start on your phone. Please continue.') {  // recorded as a failure of this condition
     if (this.log.lostSince != null) { this.log.losses.push([+this.log.lostSince.toFixed(2), +(this.now() - this.log.lostSince).toFixed(2), 'open']); this.log.lostSince = null; }
     this.log.failed = reason; this.log.totalS = +this.now().toFixed(2);
     this.log.fps = this.log.totalS > 0 ? +(this.log.frames / this.log.totalS).toFixed(1) : null;
     clearInterval(this.timer); clearInterval(this.brightTimer);
+    this.ended = true;
     this.el.querySelector('#studySkipRow').hidden = true;
     this.el.querySelector('#studyInfo').textContent = '';
     this.el.querySelector('#studyText').textContent = text;
-    const b = this.el.querySelector('#studyNext');
-    b.textContent = 'Continue'; b.disabled = false;
-    b.onclick = () => this.onDone(this.log);
+    this.continueButton();
   }
 }
 
